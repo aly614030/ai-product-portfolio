@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f3">
+  <meta name="description" content="阿丽耶的 AI 产品作品集：产品设计、AI 应用与评测、数据洞察和项目实践。">
+  <title>阿丽耶 · AI 产品工作台</title>
+  <style>
+    :root{--bg:#f4f7f3;--paper:#fff;--ink:#1b3029;--sub:#65756e;--line:#dfe8e1;--green:#177e65;--green-dark:#0e604c;--mint:#e2f1e8;--soft:#f7faf7;--shadow:0 9px 30px rgba(30,63,46,.06);--radius:22px;--sidebar:244px;--font:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}button,a{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #5bb59a;outline-offset:4px}::selection{background:#c4e8d7;color:#134b3c}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;padding:26px 18px 20px;background:#f9fbf8;border-right:1px solid var(--line);z-index:12}
+    .brand{display:flex;align-items:center;gap:12px;padding:0 9px 30px}.brand-mark{width:42px;height:42px;border-radius:13px;background:#1c654f;color:white;display:grid;place-items:center;font-size:23px;font-weight:750;letter-spacing:-2px;box-shadow:0 5px 14px #17574024}.brand strong{display:block;font-size:15px;line-height:1.3;letter-spacing:.04em}.brand small{display:block;color:var(--sub);font-size:11px;letter-spacing:.12em;margin-top:3px}
+    .nav-label{padding:8px 12px;color:#82918a;font-size:11px;letter-spacing:.1em;font-weight:650}.nav{display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:600;color:#576a60;transition:background .18s,color .18s}.nav a:hover{background:#edf3ed;color:var(--green-dark)}.nav a.active{background:#e2f0e7;color:var(--green-dark);font-weight:720}.nav-icon{width:19px;height:19px;display:grid;place-items:center;color:inherit;font-size:17px;line-height:1}.nav-icon.grid{display:grid;grid-template-columns:repeat(2,6px);gap:3px;place-content:center}.nav-icon.grid i{width:6px;height:6px;border:1.5px solid currentColor;border-radius:2px}
+    .side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 0}.side-status{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--green-dark)}.dot{width:8px;height:8px;border-radius:50%;background:#5aa985;box-shadow:0 0 0 4px #e2f1e8;flex:none}.side-bottom p{font-size:12px;color:var(--sub);margin:8px 0 13px}.side-link{font-size:12px;font-weight:700;color:var(--green-dark);display:inline-flex;gap:6px;align-items:center}
+    .mobile-head{display:none}
+    main{margin-left:var(--sidebar);padding:32px 44px 34px;max-width:calc(1420px + var(--sidebar));min-height:100vh}.main-inner{max-width:1320px;margin:0 auto}
+    .topline{display:flex;align-items:center;justify-content:space-between;color:#718178;font-size:12px;letter-spacing:.035em;margin-bottom:20px}.topline .path{display:flex;align-items:center;gap:9px}.top-actions{display:flex;gap:10px}.quiet-btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;color:#486255;font-size:12px;font-weight:650;transition:background .2s}.quiet-btn:hover{background:var(--mint)}
+    section{scroll-margin-top:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.045em;line-height:1.13;font-weight:780}h2{font-size:25px;line-height:1.3;font-weight:740;letter-spacing:-.025em}h3{font-size:17px;line-height:1.35;font-weight:740}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:34px 0 15px}.section-head p{color:var(--sub);font-size:13px;margin-top:5px}
+    .hero{overflow:hidden;position:relative;padding:37px 37px 32px;display:grid;grid-template-columns:minmax(0,1.52fr) minmax(250px,.95fr);align-items:stretch;gap:34px;border:1px solid #dce7dd;border-radius:29px;background:linear-gradient(125deg,#ffffff 0%,#fcfefa 55%,#edf6ee 100%);box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;right:-68px;top:-80px;width:340px;height:340px;border-radius:50%;border:1px solid #d3e6d7;pointer-events:none}.hero:after{content:"";position:absolute;right:-103px;top:-115px;width:405px;height:405px;border-radius:50%;border:1px solid #dcebe0;pointer-events:none}.hero-main,.profile-card{position:relative;z-index:1}
+    .eyebrow{display:flex;gap:8px;align-items:center;color:var(--green-dark);font-size:13px;font-weight:750;margin-bottom:15px}.eyebrow .rule{width:25px;height:2px;background:#6bae95;border-radius:20px}.hero h1 span{color:var(--green)}.hero-desc{max-width:560px;color:#5c7164;font-size:15px;line-height:1.85;margin:19px 0 23px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border-radius:11px;font-weight:720;font-size:13px;transition:transform .18s,background .18s}.primary{background:#1a765b;color:#fff;border:1px solid #1a765b;box-shadow:0 5px 12px #177e6530}.primary:hover{background:#0e604c;transform:translateY(-2px)}.secondary{background:#fff;border:1px solid #d5e3d8;color:#38604b}.secondary:hover{background:#eef6ef;transform:translateY(-2px)}
+    .profile-card{background:#fff9;border:1px solid #dce9dc;border-radius:20px;padding:20px 21px;display:flex;flex-direction:column;justify-content:space-between;gap:15px;backdrop-filter:blur(12px)}.identity{display:flex;align-items:center;gap:11px}.identity-avatar{width:53px;height:53px;border-radius:17px;background:#dceee0;position:relative;display:grid;place-items:center;font-size:25px;font-weight:780;color:#20654d;letter-spacing:-.12em}.identity-avatar:after{content:"";position:absolute;width:10px;height:10px;border:2px solid white;border-radius:50%;bottom:-1px;right:-1px;background:#5aa985}.identity h2{font-size:23px}.identity p{font-size:12px;color:var(--sub);margin-top:2px}.profile-list{display:grid;gap:11px;font-size:13px}.profile-row{display:grid;grid-template-columns:75px 1fr;gap:8px;align-items:baseline}.profile-row span:first-child{color:#7b8a80;font-size:12px}.profile-row strong{font-weight:680;line-height:1.55}.availability{display:flex;align-items:center;gap:8px;background:#edf6ed;border-radius:10px;color:#276a50;padding:9px 10px;font-size:12px;font-weight:700}
+    .quick-focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}.focus-item{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#ffffffc9;display:flex;align-items:center;gap:11px}.focus-icon{width:37px;height:37px;border-radius:10px;background:#e7f2e8;color:var(--green-dark);display:grid;place-items:center;font-size:17px;font-weight:650;flex:none}.focus-item h3{font-size:13px}.focus-item p{font-size:11px;color:var(--sub);margin-top:3px}
+    .filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:15px}.filter{border:1px solid #dbe7dd;background:#fff;border-radius:9px;padding:7px 13px;font-size:12px;font-weight:650;color:#637369;white-space:nowrap;transition:background .15s,color .15s}.filter.active{background:#1d7358;color:#fff;border-color:#1d7358}.filter:hover:not(.active){background:#edf5ee;border-color:#cfe2d3}.project-count{margin-left:auto;color:#7a8a80;font-size:12px}
+    .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.project-card{width:100%;border:1px solid #dce7dd;background:#fff;border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;position:relative;min-width:0;transition:transform .2s,box-shadow .2s,border-color .2s;padding:0;box-shadow:0 3px 12px #20482b03}.project-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #2f633315;border-color:#9dc8af}.project-card:focus-visible{outline-offset:3px}.project-card[hidden]{display:none}
+    .preview{height:156px;margin:11px 11px 0;border-radius:13px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;padding:18px;background:#e8f3eb;color:#244a36}.preview:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 20%,#ffffff80,transparent 38%);pointer-events:none}.preview-kicker{position:absolute;top:11px;left:13px;font-size:10px;letter-spacing:.06em;font-weight:750;color:#557262;z-index:2}.preview-label{position:absolute;bottom:10px;right:12px;font-size:10px;color:#60786a;z-index:2}.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.card-top h3{font-size:16px;line-height:1.5}.card-arrow{display:grid;place-items:center;background:#f0f5f0;border-radius:10px;width:31px;height:31px;color:var(--green-dark);font-weight:bold;font-size:17px;flex:none;transition:background .18s,color .18s}.project-card:hover .card-arrow{background:var(--green);color:#fff}.card-body>p{color:#65776b;font-size:13px;line-height:1.7}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.tag{border:1px solid #e1eae1;background:#f6f9f5;color:#5b7261;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:650;white-space:nowrap}
+    .preview-tea{background:#e7f2eb}.dash{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:9px;width:min(310px,90%);z-index:1;transform:translateY(5px)}.dash-panel{background:#ffffffef;border:1px solid #d8e8dc;border-radius:12px;padding:9px 11px;box-shadow:0 5px 12px #345c3310}.dash-panel small{font-size:10px;color:#6d8473}.dash-panel strong{display:block;line-height:1.4;font-size:25px;letter-spacing:-.05em}.dash-panel .mini-desc{display:block;font-size:9px;color:#6c8174;margin-top:3px}.dash-bits{display:flex;align-items:flex-end;justify-content:space-between;height:30px;gap:5px;margin-top:4px}.dash-bits i{width:15%;border-radius:4px 4px 0 0;background:#a7ceaf}.dash-bits i:nth-child(2n){background:#70ae91}.dash-mini-row{display:flex;align-items:center;gap:5px;margin-top:5px}.dash-mini-row i{width:6px;height:6px;border-radius:50%;background:#8bb79c}.dash-mini-row span{font-size:9px;color:#637f6c}
+    .preview-flow{background:#e9f0f3;color:#305469}.preview-flow .preview-kicker,.preview-flow .preview-label{color:#698390}.flow-diagram{display:flex;align-items:center;gap:7px;z-index:1;width:min(330px,96%);justify-content:center;flex-wrap:nowrap}.flow-step{width:25%;min-width:48px;padding:11px 4px;border-radius:11px;background:#fff;border:1px solid #dbe7eb;text-align:center;box-shadow:0 5px 12px #31586a0d}.flow-step b{display:grid;place-content:center;width:24px;height:24px;background:#e6f1f3;border-radius:8px;margin:0 auto 5px;font-size:13px}.flow-step span{font-size:11px;font-weight:760;white-space:nowrap}.flow-arrow{font-size:13px;color:#82a2a7;font-weight:bold}
+    .preview-ai{background:#f1edf6;color:#51416e}.preview-ai .preview-kicker,.preview-ai .preview-label{color:#7d6b9c}.ai-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(310px,95%);z-index:1}.metric{padding:11px 7px;background:#ffffffdc;border:1px solid #e5dced;border-radius:12px;text-align:center;box-shadow:0 4px 10px #4a30600c}.metric b{display:block;font-size:23px;letter-spacing:-.04em;line-height:1.3}.metric span{font-size:10px;color:#796f87;white-space:nowrap}.metric:nth-child(2){background:#e6ddef;border-color:#ded2e8}
+    .preview-exhibit{background:#f0ebdf;color:#675837}.preview-exhibit .preview-kicker,.preview-exhibit .preview-label{color:#8f7d54}.exhibit-mini{display:flex;align-items:center;justify-content:center;gap:9px;z-index:1;width:90%;position:relative}.room{width:86px;height:79px;background:#fdf9ef;border:1px solid #dfd5bb;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;box-shadow:0 6px 10px #755e2b1a}.room:nth-child(2){height:89px;width:92px;transform:translateY(-3px);background:#e8ddbf}.room-art{width:39px;height:30px;border:3px solid #c0a77c;border-radius:2px;background:linear-gradient(145deg,#d0ac7a,#a67d51 52%,#756751);margin-bottom:8px;position:relative}.room:nth-child(2) .room-art{border-radius:3px;background:#778b6d;border-color:#aa8154}.room:nth-child(3) .room-art{background:linear-gradient(120deg,#b79469,#e5d6b6);border-color:#9e7858}.room span{font-size:9px;color:#796744;font-weight:700;white-space:nowrap}
+    .preview-research{background:#eaf2e9}.research-mini{display:flex;gap:8px;width:min(307px,96%);z-index:1;align-items:center}.research-node{border:1px solid #d8e8d7;background:white;border-radius:10px;padding:10px 7px;text-align:center;flex:1;min-width:0}.research-node b{display:block;font-size:12px;white-space:nowrap}.research-node small{display:block;font-size:10px;color:#728778;margin-top:3px}.research-arrow{color:#8eb99c;font-size:13px;font-weight:700}
+    .preview-general{background:#eaf3ed}.general-mini{width:min(290px,94%);display:grid;grid-template-columns:1fr 1fr;gap:8px;z-index:1}.general-mini span{background:#fefffd;border:1px solid #d8e7db;padding:12px 8px;border-radius:10px;text-align:center;font-size:12px;font-weight:700}.general-mini span:last-child{background:#dcefe0}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.skill-group{background:white;border:1px solid var(--line);border-radius:17px;padding:19px 18px}.skill-group h3{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:13px}.skill-group h3 span{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:#e8f3e9;color:#21654d;font-size:14px}.skill-items{display:flex;flex-wrap:wrap;gap:7px}.skill-items span{font-size:12px;color:#577060;background:#f5f8f3;border:1px solid #e2ebe2;padding:5px 8px;border-radius:7px}
+    .experience{background:white;border:1px solid var(--line);border-radius:19px;padding:4px 21px}.experience-item{display:grid;grid-template-columns:47px minmax(0,1fr) auto;gap:13px;padding:19px 0;align-items:start;border-bottom:1px solid #e6ede7}.experience-item:last-child{border-bottom:none}.exp-logo{width:43px;height:43px;border-radius:13px;background:#e7f1e7;display:grid;place-items:center;color:#307858;font-weight:750;font-size:16px}.experience-item h3{font-size:14px}.experience-item p{font-size:12px;color:var(--sub);margin-top:6px;max-width:680px}.exp-date{color:#799083;font-size:11px;white-space:nowrap;margin-top:2px}.footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:#849189;font-size:12px;gap:14px}.footer a{font-weight:650;color:#508267}
+    .dialog{padding:0;border:0;border-radius:23px;max-width:780px;width:calc(100% - 36px);max-height:min(86vh,820px);color:var(--ink);background:#fff;box-shadow:0 24px 90px #163f3150;overflow:hidden}.dialog::backdrop{background:rgba(22,42,32,.42);backdrop-filter:blur(4px)}.dialog-shell{display:flex;flex-direction:column;max-height:min(86vh,820px)}.dialog-top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);background:#f9fbf8;gap:15px}.dialog-top small{color:#6a8171;font-weight:650;font-size:12px;letter-spacing:.035em}.close-dialog{display:grid;place-items:center;width:33px;height:33px;border-radius:9px;border:1px solid #dce8df;background:white;color:#486a56;font-size:20px;line-height:1}.close-dialog:hover{background:#e8f3e9}.dialog-scroll{overflow:auto;padding:24px 28px 29px;overscroll-behavior:contain}.case-head{display:grid;gap:9px}.case-head h2{font-size:26px;line-height:1.4}.case-subtitle{font-size:13px;color:#567263}.case-context{color:#607369;margin:13px 0 14px;font-size:14px;line-height:1.85}.case-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 23px}.case-stat{border:1px solid #deeadf;background:#f4f9f4;border-radius:13px;padding:13px}.case-stat b{display:block;font-size:19px;color:#216d52;line-height:1.4;word-break:break-word}.case-stat span{font-size:11px;color:#688272;display:block;margin-top:3px}.case-block{margin-top:19px}.case-block h3{font-size:15px;margin-bottom:9px;display:flex;align-items:center;gap:7px}.case-block h3:before{content:"";width:4px;height:15px;background:#6bb59a;border-radius:6px}.case-block ul{padding:0 0 0 18px;margin:0;display:grid;gap:8px;color:#586b5f;font-size:13px;line-height:1.85}.case-block li::marker{color:#7eab91}.case-outcome{margin-top:20px;background:#f3f8f3;border-radius:13px;padding:15px 16px;color:#4e705a;font-size:13px;line-height:1.8;border:1px solid #deebdf}.case-outcome strong{display:block;color:#255e43;font-size:13px;margin-bottom:4px}.case-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:24px}.case-nav button,.case-nav a{padding:8px 12px;border:1px solid #dce8de;border-radius:9px;background:#fff;color:#316b51;font-weight:650;font-size:12px}.case-nav button:hover,.case-nav a:hover{background:#edf5ee}.case-nav .project-link{background:#1d7358;color:white;border-color:#1d7358}
+    .toast{position:fixed;bottom:20px;left:calc(50% + var(--sidebar)/2);transform:translate(-50%,15px);opacity:0;background:#274936;color:#fff;border-radius:10px;padding:9px 15px;font-size:12px;transition:.2s;z-index:30;pointer-events:none;box-shadow:0 5px 20px #19392330}.toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:1150px){:root{--sidebar:212px}main{padding:27px 25px}.sidebar{padding-left:13px;padding-right:13px}.hero{padding:27px;gap:22px;grid-template-columns:minmax(0,1.2fr) minmax(216px,.9fr)}.profile-card{padding:15px}.quick-focus{gap:8px}.focus-item{padding:12px 10px;gap:8px}.focus-item p{font-size:10px}.project-card .preview{height:143px}.skills-grid{gap:9px}.skill-group{padding:14px 11px}}
+    @media(max-width:900px){:root{--sidebar:0px}body{padding-top:62px}.sidebar{display:none}.mobile-head{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:0 0 auto;height:62px;background:#f9fbf8f5;border-bottom:1px solid var(--line);z-index:15;padding:0 20px;backdrop-filter:blur(12px)}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:740;font-size:14px}.mobile-brand .brand-mark{width:32px;height:32px;border-radius:10px;font-size:20px}.mobile-nav{display:flex;gap:2px;align-items:center}.mobile-nav a{padding:7px 9px;border-radius:7px;font-size:12px;color:#65776d;font-weight:650}.mobile-nav a.active{background:#e3f0e5;color:var(--green-dark)}main{margin-left:0;padding:22px 23px 30px}.topline{margin-bottom:14px}.hero{grid-template-columns:minmax(0,1.25fr) minmax(210px,.9fr)}.toast{left:50%}section{scroll-margin-top:82px}}
+    @media(max-width:620px){body{padding-top:59px}.mobile-head{height:59px;padding:0 14px}.mobile-brand{font-size:13px}.mobile-nav a{font-size:11px;padding:7px}.mobile-nav a:last-child{display:none}main{padding:15px 13px 26px}.topline{font-size:11px;margin-bottom:12px}.topline .path{gap:5px}.quiet-btn{padding:5px 8px;font-size:11px}.hero{grid-template-columns:1fr;gap:19px;padding:24px 20px;border-radius:23px}.hero h1{font-size:37px}.hero-desc{font-size:13px;margin:15px 0 18px}.hero .eyebrow{font-size:11px}.profile-card{padding:17px;gap:12px}.profile-row{grid-template-columns:60px 1fr;font-size:12px}.profile-row span:first-child{font-size:11px}.profile-card .identity h2{font-size:21px}.quick-focus{grid-template-columns:1fr;gap:7px;margin-top:10px}.focus-item{padding:10px 13px}.focus-item p{font-size:11px}.section-head{margin-top:27px;align-items:flex-start}.section-head h2{font-size:23px}.section-head p{font-size:12px}.filters{gap:5px;flex-wrap:wrap}.filter{font-size:11px;padding:6px 9px}.project-count{display:none}.project-grid{grid-template-columns:1fr;gap:11px}.project-card .preview{height:150px}.card-body{padding:13px 15px 16px}.card-top h3{font-size:15px}.skills-grid{grid-template-columns:1fr;gap:9px}.skill-group{padding:15px}.experience{padding:0 13px}.experience-item{grid-template-columns:37px minmax(0,1fr);gap:11px;padding:15px 0}.exp-logo{width:37px;height:37px;border-radius:10px;font-size:14px}.exp-date{grid-column:2;margin-top:-7px}.footer{font-size:11px;align-items:flex-start}.dialog{width:calc(100% - 16px);max-height:92vh;border-radius:18px}.dialog-shell{max-height:92vh}.dialog-scroll{padding:20px 17px}.dialog-top{padding:11px 16px}.case-head h2{font-size:22px}.case-context{font-size:13px}.case-stats{gap:6px}.case-stat{padding:9px}.case-stat b{font-size:16px}.case-stat span{font-size:10px}.case-nav{margin-top:17px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+    @media print{body{padding:0;background:white}.sidebar,.mobile-head,.top-actions,.hero-actions,.filters,.card-arrow,.footer{display:none}main{margin:0;padding:0}.hero{box-shadow:none}.project-card{break-inside:avoid}.project-card[hidden]{display:flex}.project-grid{gap:6px}.preview{height:110px}.dialog{display:none}section{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="#overview" class="brand" aria-label="返回首页"><div class="brand-mark">A</div><div><strong>阿丽耶</strong><small>PRODUCT PORTFOLIO</small></div></a>
+    <p class="nav-label">工作台</p>
+    <nav class="nav" aria-label="主要导航">
+      <a class="active" href="#overview"><span class="nav-icon grid"><i></i><i></i><i></i><i></i></span>概览</a>
+      <a href="#projects"><span class="nav-icon">▣</span>项目实践</a>
+      <a href="#skills"><span class="nav-icon">✳</span>能力与工具</a>
+      <a href="#experience"><span class="nav-icon">◎</span>教育与经历</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="side-status"><span class="dot"></span> 寻找 AI 产品实习</div>
+      <p>2028届 · 北京<br>每周到岗4–5天 · 至少3个月</p>
+      <a class="side-link" href="https://github.com/aly614030" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </aside>
+  <header class="mobile-head"><a href="#overview" class="mobile-brand"><span class="brand-mark">A</span> 阿丽耶</a><nav class="mobile-nav" aria-label="移动端导航"><a class="active" href="#overview">概览</a><a href="#projects">项目</a><a href="#skills">能力</a><a href="#experience">经历</a></nav></header>
+  <main>
+    <div class="main-inner">
+      <div class="topline"><div class="path"><span>个人作品集</span><span>/</span><strong>AI 产品工作台</strong></div><div class="top-actions"><button type="button" class="quiet-btn" id="shareButton">复制链接 ↗</button></div></div>
+      <section id="overview" aria-label="个人概览">
+        <div class="hero">
+          <div class="hero-main"><p class="eyebrow"><span class="rule"></span>AI 产品 · 数据洞察 · 创新实践</p><h1>从真实问题出发，<br>做可验证的<span>产品。</span></h1><p class="hero-desc">我是阿丽耶，北京大学信息管理系本科生、经济学双专业。关注 AI 能力如何转化为用户可感知的产品价值，尝试把需求分析、数据洞察和原型验证连成完整的实践过程。</p><div class="hero-actions"><a class="primary" href="#projects">查看项目案例 <span aria-hidden="true">↓</span></a><a class="secondary" href="#skills">了解我的能力</a></div></div>
+          <div class="profile-card">
+            <div class="identity"><span class="identity-avatar" aria-hidden="true">A</span><div><h2>阿丽耶</h2><p>Aliye · AI 产品方向</p></div></div>
+            <div class="profile-list"><div class="profile-row"><span>学校</span><strong>北京大学</strong></div><div class="profile-row"><span>专业</span><strong>大数据管理与应用</strong></div><div class="profile-row"><span>双专业</span><strong>经济学</strong></div><div class="profile-row"><span>求职方向</span><strong>AI 产品 / 策略产品 / 数据产品</strong></div></div>
+            <div class="availability"><span class="dot"></span><span>2028届在读 · 可实习4–5天/周</span></div>
+          </div>
+        </div>
+        <div class="quick-focus">
+          <div class="focus-item"><span class="focus-icon">▤</span><div><h3>产品需求与流程</h3><p>从场景定义到规则与交互</p></div></div>
+          <div class="focus-item"><span class="focus-icon">✦</span><div><h3>AI 应用与评测</h3><p>关注模型效果与使用边界</p></div></div>
+          <div class="focus-item"><span class="focus-icon">▥</span><div><h3>数据洞察</h3><p>从非结构化数据到业务分析</p></div></div>
+        </div>
+      </section>
+      <section id="projects" aria-labelledby="projects-heading">
+        <div class="section-head"><div><h2 id="projects-heading">项目实践</h2><p>选择一个项目，查看问题定义、个人贡献和交付成果。</p></div></div>
+        <div class="filters" aria-label="筛选项目"><button class="filter active" data-filter="all" aria-pressed="true">全部项目</button><button class="filter" data-filter="product" aria-pressed="false">产品设计</button><button class="filter" data-filter="ai" aria-pressed="false">AI应用与评测</button><button class="filter" data-filter="data" aria-pressed="false">数据洞察</button><span class="project-count" aria-live="polite" id="projectCount"></span></div>
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+      <section id="skills" aria-labelledby="skills-heading"><div class="section-head"><div><h2 id="skills-heading">能力与工具</h2><p>用项目累积实践，持续补齐工程实现与数据分析基础。</p></div></div>
+        <div class="skills-grid">
+          <article class="skill-group"><h3><span>▤</span>产品能力</h3><div class="skill-items"><span>用户访谈</span><span>需求梳理</span><span>业务流程</span><span>权限与异常规则</span><span>墨刀原型</span><span>测试迭代</span></div></article>
+          <article class="skill-group"><h3><span>✦</span>AI 与数据</h3><div class="skill-items"><span>文本挖掘</span><span>文本分类</span><span>情感分析</span><span>数据标注</span><span>模型评估</span><span>大模型辅助分析</span></div></article>
+          <article class="skill-group"><h3><span>⌘</span>工具与技术基础</h3><div class="skill-items"><span>ChatGPT / Codex</span><span>AI 辅助原型开发</span><span>Python 基础</span><span>SQL 基础</span><span>Excel</span><span>GitHub Pages</span><span>英语六级</span></div></article>
+        </div>
+      </section>
+      <section id="experience" aria-labelledby="experience-heading"><div class="section-head"><div><h2 id="experience-heading">教育与经历</h2><p>信息管理、经济学与实际项目协作的交叉背景。</p></div></div>
+        <div class="experience">
+          <article class="experience-item"><div class="exp-logo">北大</div><div><h3>北京大学 · 大数据管理与应用 / 经济学双专业</h3><p>相关课程：信息架构设计与实践、数据库系统、机器学习、文本挖掘技术、调查与统计方法。</p></div><time class="exp-date">2024.09 – 至今</time></article>
+          <article class="experience-item"><div class="exp-logo" style="background:#e8eef3;color:#527a96">项目</div><div><h3>中国电子学会 · 项目助理（实习）</h3><p>参与赛事项目筹备，核对赛事文件、汇总信息表格并协助安排议程。</p></div><time class="exp-date">2026.06 – 2026.08</time></article>
+          <article class="experience-item"><div class="exp-logo" style="background:#f3edde;color:#927945">青协</div><div><h3>北京大学青年志愿者协会 · 副秘书长</h3><p>参与组织迎新、开学典礼、国庆周等系列志愿活动，开展活动协调与平台需求反馈。</p></div><time class="exp-date">2026.09 – 至今</time></article>
+        </div>
+      </section>
+      <footer class="footer"><span>© 2026 Aliye · AI 产品作品集</span><a href="#overview">返回顶部 ↑</a></footer>
+    </div>
+  </main>
+  <dialog class="dialog" id="caseDialog" aria-labelledby="caseTitle"><div class="dialog-shell"><div class="dialog-top"><small>项目案例 · PROJECT CASE</small><button class="close-dialog" type="button" aria-label="关闭项目详情" id="closeDialog">×</button></div><div class="dialog-scroll" id="caseContent"></div></div></dialog>
+  <div class="toast" role="status" id="toast"></div>
+  <script>
+    const projects = [
+      {
+        id:"tea", title:"新茶饮品牌舆情分析系统", subtitle:"数据产品与 AI 应用 · 课程团队项目", desc:"面向品牌舆情监测与竞品洞察，将营销事件和用户评论转化为可分析的信息。", types:["product","ai","data"], tags:["需求设计","文本分析","AI 辅助开发"],
+        preview:"tea", kicker:"舆情分析工作台", label:"功能示意 · 样本规模",
+        context:"围绕新茶饮品牌的网络舆情，团队开发了一个可交互分析系统。我的负责范围是营销分析与评论自主上传分析模块，重点让分析结果可以被用户理解、筛选与复用。",
+        stats:[["7万+","采集评论"],["2个","负责模块"],["营销 + 评论","分析场景"]],
+        contribution:["梳理品牌营销分析需求与指标口径，编制营销事件识别规则和词表；结合营销时间线、频次、参与度等指标设计分析视图。","设计评论自主上传及分析流程，结合团队的情感分类与主题分析结果展示评论洞察。","借助 AI 编程工具完善交互与功能，进行数据导入和可运行性测试，配合团队完成系统演示。"],
+        outputs:["营销事件分析：时间序列、事件识别、互动指标和案例查看。","评论分析：上传入口、情感与主题展示、评论明细及可视化。"],
+        reflection:"把模型效果与实际产品体验区分开：模型分类有误差，需要通过验证样本、错误案例和界面提示让分析结果更可靠。"
+      },
+      {
+        id:"volunteer", title:"校园志愿服务管理平台", subtitle:"B端产品需求 · 校园真实业务", desc:"面向志愿者、负责人和审核人员，梳理实际业务流程、角色权限和异常规则。", types:["product"], tags:["B端流程","权限设计","需求文档"],
+        preview:"flow", kicker:"志愿活动业务流程", label:"立项至工时",
+        context:"校园志愿服务需要协调多个角色，并处理活动立项、报名退出、签到和工时认定等复杂流程。项目聚焦对平台真实使用需求的分析、规则反馈和操作说明。",
+        stats:[["3类","主要业务角色"],["4环节","核心活动流程"],["文档","反馈与操作手册"]],
+        contribution:["梳理立项、报名、签到、工时确认等关键步骤，明确志愿者、负责人和审核人员在各阶段的职责与可操作范围。","梳理退出递补、立项撤回与驳回、审批记录保留、签到核验、工时倍率等异常和细分业务规则。","整理平台需求反馈清单，撰写志愿服务平台操作指导手册，为多角色使用提供明确操作说明。"],
+        outputs:["业务流程与角色权限分析。","异常场景与需求反馈清单。","平台操作指导手册。"],
+        reflection:"B端产品的关键不仅是页面好看，更需要明确角色、状态、权限、边界条件和审核记录。在需求中先把规则说清楚，才能减少后续协作成本。"
+      },
+      {
+        id:"humor", title:"AI 生成幽默的受众研究", subtitle:"挑战杯研究项目 · AI 评测与用户反馈", desc:"通过用户评论理解生成式 AI 内容的接受度，探索模型分类与人工标注结合的方法。", types:["ai","data"], tags:["数据标注","模型评估","用户洞察"],
+        preview:"ai", kicker:"AI 受众研究", label:"研究样本",
+        context:"聚焦 B 站 AI 生成与人工创作幽默视频的用户评论，研究受众关注主题、情感差异及对 AI 生成内容的识别。我负责评论侧的分析。",
+        stats:[["70条","视频样本"],["8万+","清洗评论"],["3,000条","标注评论"]],
+        contribution:["整理并清洗70条视频的8万余条评论，制定评论主题分类规则，结合人工标注数据开展模型训练和评估。","基于 MacBERT 分类模型对评论主题进行分析，对比 AI 与人工创作视频受众的主题与情感差异。","使用大模型辅助分析500条 AI 视频评论，识别观众是否理解笑点、是否意识到内容由 AI 生成，并整理典型案例。"],
+        outputs:["评论主题标注规则与标注数据。","模型效果评估与评论主题、情感对比分析。","大模型辅助的受众理解及 AI 意识分析。"],
+        reflection:"评估模型时需要先定义任务和标签，关注分类边界、样本不平衡和错误案例。对 AI 产品而言，这种方法可以迁移到评测集建设及模型效果反馈。"
+      },
+      {
+        id:"exhibit", title:"《一局之间》在线互动展览", subtitle:"AI 辅助产品设计 · 个人课程作品", desc:"将展览叙事转化为可在线体验的交互作品，完成从内容规划到原型迭代的过程。", types:["product","ai"], tags:["交互设计","AI Coding","多端测试"],
+        preview:"exhibit", kicker:"线上展览体验", label:"交互与叙事示意",
+        context:"以大都会艺术博物馆在线馆藏为基础，策划纸牌与社交主题展览。把传统展览大纲进一步转化为用户可以进入、观摩藏品、与角色互动并参与小游戏的网页作品。",
+        stats:[["6个","参观空间"],["双端","电脑与手机"],["GitHub Pages","部署形式"]],
+        contribution:["规划展览叙事、参观动线、空间结构及展品介绍，定义第一、第三人称切换、观摩藏品、NPC 对话等核心交互需求。","借助 AI 编程工具完成网页原型、场景与交互实现，根据体验反馈迭代移动端操作、清晰度、视角和灵敏度。","持续验证各展厅内容与交互可用性，并进行在线部署。"],
+        outputs:["可在线体验的互动展览原型。","展览策划、文案、交互规则与多端测试迭代记录。"],
+        reflection:"AI 辅助开发能显著降低原型制作门槛，但仍需主动拆解交互问题、定义验收标准，并在真实设备上测试，才能从能展示走向可使用。"
+      },
+      {
+        id:"research", title:"产学研文献跨学科性研究", subtitle:"学术研究项目 · 数据分析", desc:"利用 OpenAlex 文献数据，研究学界、产业界与产学合作论文的跨学科性差异。", types:["data"], tags:["OpenAlex","数据清洗","统计分析"],
+        preview:"research", kicker:"文献数据分析流程", label:"研究方法",
+        context:"基于 OpenAlex 论文、作者与机构数据开展跨学科性研究，围绕不同合作主体进行分组和分布比较。研究仍在推进中，作品集仅展示方法和个人职责。",
+        stats:[["OpenAlex","数据来源"],["机构","分组维度"],["可视化","分析产出"]],
+        contribution:["参与文献数据清洗，关联论文、作者和机构信息并处理缺失字段。","按学界、产业界及产学合作等主体划分论文，开展跨学科性指标计算与分布比较。","按年份、参考文献数量等维度进行分组，整理可视化图表与研究结果。"],
+        outputs:["研究数据处理与分析流程。","不同合作主体的跨学科性指标分布比较与可视化。"],
+        reflection:"处理大规模数据时，应关注样本边界、指标含义、分组可比性和异常值；让分析结论建立在透明且可复查的口径上。"
+      },
+      {
+        id:"market", title:"校内二手交易平台原型", subtitle:"信息架构设计与实践 · 课程项目", desc:"通过用户访谈发现校内二手交易流程中的问题，设计分类与发布流程改进方案。", types:["product"], tags:["用户访谈","信息架构","原型设计"],
+        preview:"general", kicker:"交易流程与原型", label:"功能设计示意",
+        context:"针对校内二手交易场景开展需求调研，理解同学在商品查找、分类与发布过程中的使用困难，并据此形成界面及流程设计。",
+        stats:[["访谈","调研方法"],["墨刀","交互原型"],["前端","协作实现"]],
+        contribution:["通过用户访谈识别商品分类不清晰、发布流程不便等问题。","提出商品分类及发布流程改进方案，使用墨刀制作交互原型。","参与 HTML、CSS 和 JavaScript 前端实现。"],
+        outputs:["用户访谈与需求梳理。","商品分类、发布流程设计与交互原型。"],
+        reflection:"信息架构会直接影响用户发现商品和完成发布的效率；应以使用路径为依据组织功能，而非单纯增加功能数量。"
+      }
+    ];
+    const previews = {
+      tea:'<div class="dash"><div class="dash-panel"><small>评论样本</small><strong>7万+</strong><span class="mini-desc">情感 / 主题分析</span></div><div class="dash-panel"><small>营销事件分析</small><div class="dash-bits" aria-hidden="true"><i style="height:40%"></i><i style="height:62%"></i><i style="height:45%"></i><i style="height:93%"></i><i style="height:71%"></i><i style="height:58%"></i></div><div class="dash-mini-row"><i></i><span>事件识别与趋势</span></div></div></div>',
+      flow:'<div class="flow-diagram"><div class="flow-step"><b>1</b><span>立项</span></div><span class="flow-arrow">›</span><div class="flow-step"><b>2</b><span>报名</span></div><span class="flow-arrow">›</span><div class="flow-step"><b>3</b><span>签到</span></div><span class="flow-arrow">›</span><div class="flow-step"><b>4</b><span>工时</span></div></div>',
+      ai:'<div class="ai-metrics"><div class="metric"><b>70</b><span>视频样本</span></div><div class="metric"><b>8万+</b><span>评论</span></div><div class="metric"><b>3,000</b><span>标注评论</span></div></div>',
+      exhibit:'<div class="exhibit-mini"><div class="room"><div class="room-art"></div><span>展品观摩</span></div><div class="room"><div class="room-art"></div><span>场景探索</span></div><div class="room"><div class="room-art"></div><span>互动体验</span></div></div>',
+      research:'<div class="research-mini"><div class="research-node"><b>OpenAlex</b><small>文献数据</small></div><span class="research-arrow">›</span><div class="research-node"><b>数据处理</b><small>实体关联</small></div><span class="research-arrow">›</span><div class="research-node"><b>分组比较</b><small>指标分析</small></div></div>',
+      general:'<div class="general-mini"><span>用户访谈</span><span>需求梳理</span><span>商品分类</span><span>发布原型</span></div>'
+    };
+    const grid=document.getElementById('projectGrid');
+    const count=document.getElementById('projectCount');
+    const dialog=document.getElementById('caseDialog');
+    const caseContent=document.getElementById('caseContent');
+    const toast=document.getElementById('toast');
+    let activeFilter='all', lastTrigger=null, activeCase=null, toastTimer;
+    function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    const chips=tags=>tags.map(t=>'<span class="tag">'+escapeHTML(t)+'</span>').join('');
+    grid.innerHTML=projects.map(p=>'<button type="button" class="project-card" data-project="'+p.id+'" aria-label="查看'+escapeHTML(p.title)+'详情"><div class="preview preview-'+p.preview+'"><span class="preview-kicker">'+escapeHTML(p.kicker)+'</span>'+previews[p.preview]+'<span class="preview-label">'+escapeHTML(p.label)+'</span></div><div class="card-body"><div class="card-top"><h3>'+escapeHTML(p.title)+'</h3><span class="card-arrow" aria-hidden="true">↗</span></div><p>'+escapeHTML(p.desc)+'</p><div class="tags">'+chips(p.tags)+'</div></div></button>').join('');
+    function applyFilter(value){
+      activeFilter=value;
+      document.querySelectorAll('.filter').forEach(b=>{let on=b.dataset.filter===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+      let visible=0;
+      grid.querySelectorAll('.project-card').forEach(card=>{let p=projects.find(t=>t.id===card.dataset.project);card.hidden=!(value==='all'||p.types.includes(value));if(!card.hidden)visible++;});
+      count.textContent=visible+' 个项目';
+    }
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>applyFilter(btn.dataset.filter)));
+    applyFilter('all');
+    const list=items=>'<ul>'+items.map(i=>'<li>'+escapeHTML(i)+'</li>').join('')+'</ul>';
+    function showCase(id,trigger,updateURL=true){
+      const p=projects.find(x=>x.id===id);if(!p)return;
+      if(trigger)lastTrigger=trigger;activeCase=id;
+      const stats=p.stats.map(s=>'<div class="case-stat"><b>'+escapeHTML(s[0])+'</b><span>'+escapeHTML(s[1])+'</span></div>').join('');
+      const index=projects.findIndex(x=>x.id===id);
+      const next=projects[(index+1)%projects.length];
+      caseContent.innerHTML='<div class="case-head"><div class="case-subtitle">'+escapeHTML(p.subtitle)+'</div><h2 id="caseTitle">'+escapeHTML(p.title)+'</h2><div class="tags">'+chips(p.tags)+'</div></div><p class="case-context">'+escapeHTML(p.context)+'</p><div class="case-stats">'+stats+'</div><section class="case-block"><h3>我的贡献</h3>'+list(p.contribution)+'</section><section class="case-block"><h3>交付成果</h3>'+list(p.outputs)+'</section><div class="case-outcome"><strong>实践反思</strong>'+escapeHTML(p.reflection)+'</div><div class="case-nav"><button type="button" id="copyCase">复制项目链接 ↗</button><button type="button" id="nextCase">下一个项目 · '+escapeHTML(next.title)+' →</button></div>';
+      if(!dialog.open)dialog.showModal();
+      document.body.style.overflow='hidden';caseContent.scrollTop=0;
+      if(updateURL)history.replaceState(null,'','#case='+encodeURIComponent(id));
+      document.getElementById('copyCase').onclick=()=>copyLink(location.href);
+      document.getElementById('nextCase').onclick=()=>showCase(next.id);
+      document.getElementById('closeDialog').focus({preventScroll:true});
+    }
+    grid.addEventListener('click',e=>{const card=e.target.closest('[data-project]');if(card)showCase(card.dataset.project,card);});
+    function closeCase(){if(dialog.open)dialog.close();}
+    document.getElementById('closeDialog').onclick=closeCase;
+    dialog.addEventListener('click',e=>{if(e.target===dialog)closeCase();});
+    dialog.addEventListener('close',()=>{document.body.style.overflow='';activeCase=null;if(location.hash.startsWith('#case='))history.replaceState(null,'','#projects');if(lastTrigger&&document.contains(lastTrigger))lastTrigger.focus({preventScroll:true});lastTrigger=null;});
+    function checkHash(){if(location.hash.startsWith('#case=')){const id=decodeURIComponent(location.hash.slice(6));if(projects.some(p=>p.id===id))showCase(id,null,false);}else if(dialog.open)closeCase();}
+    window.addEventListener('hashchange',checkHash);checkHash();
+    function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300);}
+    async function copyLink(url){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);else{let x=document.createElement('textarea');x.value=url;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();if(!document.execCommand('copy'))throw Error('copy');x.remove();}notify('链接已复制');}catch(e){window.prompt('复制此链接：',url);}}
+    document.getElementById('shareButton').onclick=()=>copyLink(location.origin+location.pathname);
+    const sections=[...document.querySelectorAll('main section[id]')];
+    const navLinks=[...document.querySelectorAll('.nav a,.mobile-nav a')];
+    function markNav(id){navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+id));}
+    navLinks.forEach(a=>a.addEventListener('click',()=>markNav(a.hash.slice(1))));
+    let ticking=false;function scrollNav(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const offset=window.innerWidth<901?105:75;let id=sections[0].id;for(const s of sections){if(s.getBoundingClientRect().top<=offset)id=s.id;}if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-30)id=sections[sections.length-1].id;markNav(id);ticking=false;});}
+    window.addEventListener('scroll',scrollNav,{passive:true});scrollNav();
+  </script>
+</body>
+</html>

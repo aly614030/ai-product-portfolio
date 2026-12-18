@@ -110,7 +110,8 @@
         stats:[["7万+","采集评论"],["2个","负责模块"],["营销 + 评论","分析场景"]],
         contribution:["梳理品牌营销分析需求与指标口径，编制营销事件识别规则和词表；结合营销时间线、频次、参与度等指标设计分析视图。","设计评论自主上传及分析流程，结合团队的情感分类与主题分析结果展示评论洞察。","借助 AI 编程工具完善交互与功能，进行数据导入和可运行性测试，配合团队完成系统演示。"],
         outputs:["营销事件分析：时间序列、事件识别、互动指标和案例查看。","评论分析：上传入口、情感与主题展示、评论明细及可视化。"],
-        reflection:"把模型效果与实际产品体验区分开：模型分类有误差，需要通过验证样本、错误案例和界面提示让分析结果更可靠。"
+        reflection:"把模型效果与实际产品体验区分开：模型分类有误差，需要通过验证样本、错误案例和界面提示让分析结果更可靠。",
+        links:[{label:"查看团队项目仓库",url:"https://github.com/taelly73/tea-sentiment-analysis"}]
       },
       {
         id:"volunteer", title:"校园志愿服务管理平台", subtitle:"B端产品需求 · 校园真实业务", desc:"面向志愿者、负责人和审核人员，梳理实际业务流程、角色权限和异常规则。", types:["product"], tags:["B端流程","权限设计","需求文档"],
@@ -137,7 +138,8 @@
         stats:[["6个","参观空间"],["双端","电脑与手机"],["GitHub Pages","部署形式"]],
         contribution:["规划展览叙事、参观动线、空间结构及展品介绍，定义第一、第三人称切换、观摩藏品、NPC 对话等核心交互需求。","借助 AI 编程工具完成网页原型、场景与交互实现，根据体验反馈迭代移动端操作、清晰度、视角和灵敏度。","持续验证各展厅内容与交互可用性，并进行在线部署。"],
         outputs:["可在线体验的互动展览原型。","展览策划、文案、交互规则与多端测试迭代记录。"],
-        reflection:"AI 辅助开发能显著降低原型制作门槛，但仍需主动拆解交互问题、定义验收标准，并在真实设备上测试，才能从能展示走向可使用。"
+        reflection:"AI 辅助开发能显著降低原型制作门槛，但仍需主动拆解交互问题、定义验收标准，并在真实设备上测试，才能从能展示走向可使用。",
+        links:[{label:"打开互动展览体验",url:"https://aly614030.github.io/between-hands/"},{label:"查看项目代码",url:"https://github.com/aly614030/between-hands"}]
       },
       {
         id:"research", title:"产学研文献跨学科性研究", subtitle:"学术研究项目 · 数据分析", desc:"利用 OpenAlex 文献数据，研究学界、产业界与产学合作论文的跨学科性差异。", types:["data"], tags:["OpenAlex","数据清洗","统计分析"],
@@ -191,7 +193,8 @@
       const stats=p.stats.map(s=>'<div class="case-stat"><b>'+escapeHTML(s[0])+'</b><span>'+escapeHTML(s[1])+'</span></div>').join('');
       const index=projects.findIndex(x=>x.id===id);
       const next=projects[(index+1)%projects.length];
-      caseContent.innerHTML='<div class="case-head"><div class="case-subtitle">'+escapeHTML(p.subtitle)+'</div><h2 id="caseTitle">'+escapeHTML(p.title)+'</h2><div class="tags">'+chips(p.tags)+'</div></div><p class="case-context">'+escapeHTML(p.context)+'</p><div class="case-stats">'+stats+'</div><section class="case-block"><h3>我的贡献</h3>'+list(p.contribution)+'</section><section class="case-block"><h3>交付成果</h3>'+list(p.outputs)+'</section><div class="case-outcome"><strong>实践反思</strong>'+escapeHTML(p.reflection)+'</div><div class="case-nav"><button type="button" id="copyCase">复制项目链接 ↗</button><button type="button" id="nextCase">下一个项目 · '+escapeHTML(next.title)+' →</button></div>';
+      const links=p.links?.map((l,i)=>'<a class="'+(i===0?'primary':'secondary')+'" href="'+escapeHTML(l.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(l.label)+' ↗</a>').join('')||'';
+      caseContent.innerHTML='<div class="case-head"><div class="case-subtitle">'+escapeHTML(p.subtitle)+'</div><h2 id="caseTitle">'+escapeHTML(p.title)+'</h2><div class="tags">'+chips(p.tags)+'</div></div><p class="case-context">'+escapeHTML(p.context)+'</p>'+(links?'<div class="hero-actions" style="margin:12px 0 19px">'+links+'</div>':'')+'<div class="case-stats">'+stats+'</div><section class="case-block"><h3>我的贡献</h3>'+list(p.contribution)+'</section><section class="case-block"><h3>交付成果</h3>'+list(p.outputs)+'</section><div class="case-outcome"><strong>实践反思</strong>'+escapeHTML(p.reflection)+'</div><div class="case-nav"><button type="button" id="copyCase">复制项目链接 ↗</button><button type="button" id="nextCase">下一个项目 · '+escapeHTML(next.title)+' →</button></div>';
       if(!dialog.open)dialog.showModal();
       document.body.style.overflow='hidden';caseContent.scrollTop=0;
       if(updateURL)history.replaceState(null,'','#case='+encodeURIComponent(id));
